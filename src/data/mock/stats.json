@@ -1,0 +1,20 @@
+{
+  "companiesHiring": 187,
+  "avgPackageLPA": 12.4,
+  "prepScore": 78,
+  "collegesTracked": 214,
+  "recentActivity": [
+    { "id": "s1", "title": "How to crack Amazon SDE-1 interviews", "topic": "Company Prep", "when": "2h ago" },
+    { "id": "s2", "title": "Compare Google vs Microsoft packages 2025", "topic": "Package Trends", "when": "Yesterday" },
+    { "id": "s3", "title": "Improve my resume projects section", "topic": "Resume", "when": "2 days ago" },
+    { "id": "s4", "title": "DSA plan for next 8 weeks", "topic": "Roadmap", "when": "3 days ago" }
+  ],
+  "quickPrompts": [
+    "Top companies visiting Tier-2 colleges in 2025",
+    "How to crack Amazon coding rounds",
+    "Compare TCS vs Infosys package trends",
+    "Best DSA topics for placement season",
+    "Resume tips for backend roles",
+    "Roadmap to a 20 LPA offer in 6 months"
+  ]
+}

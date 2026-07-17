@@ -1,0 +1,33 @@
+{
+  "packageTrend": [
+    { "year": "2020", "avg": 6.8, "top": 22 },
+    { "year": "2021", "avg": 7.9, "top": 28 },
+    { "year": "2022", "avg": 9.2, "top": 41 },
+    { "year": "2023", "avg": 10.1, "top": 46 },
+    { "year": "2024", "avg": 11.6, "top": 52 },
+    { "year": "2025", "avg": 12.4, "top": 58 }
+  ],
+  "roleDistribution": [
+    { "role": "SDE", "pct": 42 },
+    { "role": "Data", "pct": 18 },
+    { "role": "Product", "pct": 9 },
+    { "role": "Analyst", "pct": 14 },
+    { "role": "Consulting", "pct": 11 },
+    { "role": "Other", "pct": 6 }
+  ],
+  "topCompaniesByOffers": [
+    { "company": "TCS", "offers": 4210 },
+    { "company": "Infosys", "offers": 3120 },
+    { "company": "Accenture", "offers": 2680 },
+    { "company": "Amazon", "offers": 940 },
+    { "company": "Microsoft", "offers": 610 },
+    { "company": "Flipkart", "offers": 520 }
+  ],
+  "sectorGrowth": [
+    { "sector": "Product / SaaS", "delta": 22 },
+    { "sector": "Fintech", "delta": 18 },
+    { "sector": "AI / ML", "delta": 34 },
+    { "sector": "Consulting", "delta": 5 },
+    { "sector": "Services IT", "delta": -8 }
+  ]
+}
