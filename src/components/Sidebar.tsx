@@ -27,7 +27,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
         return (
           <Link
             key={to}
-            to={to}
+            to={to as string}
             onClick={onNavigate}
             className={`relative flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition
               ${active
