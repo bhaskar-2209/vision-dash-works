@@ -6,7 +6,8 @@ import {
 import { useState } from "react";
 import { KryxLogo } from "./KryxLogo";
 
-const nav = [
+type NavItem = { to: string; label: string; icon: typeof Home; exact?: boolean };
+const nav: NavItem[] = [
   { to: "/", label: "Home", icon: Home, exact: true },
   { to: "/chat", label: "AI Chat", icon: MessageSquare },
   { to: "/companies", label: "Company Prep", icon: Building2 },
@@ -15,7 +16,7 @@ const nav = [
   { to: "/mock-interview", label: "Mock Interview", icon: Mic },
   { to: "/history", label: "Chat History", icon: History },
   { to: "/settings", label: "Settings", icon: Settings },
-] as const;
+];
 
 function NavList({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
