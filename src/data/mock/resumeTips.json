@@ -1,0 +1,16 @@
+{
+  "tips": [
+    "Keep it to 1 page — recruiters spend 6–8 seconds per resume.",
+    "Use the STAR method: Situation, Task, Action, Result — with numbers.",
+    "No objective statements. Lead with skills or a 2-line summary.",
+    "Every bullet starts with an action verb: 'Built', 'Shipped', 'Reduced'.",
+    "Quantify impact: '30% faster', '10k users', '₹4L saved'.",
+    "Match keywords from the JD — many resumes are filtered by ATS.",
+    "Projects > coursework. Show what you built, not what you studied."
+  ],
+  "aiSuggestions": [
+    "Built a real-time chat platform using **React + WebSockets**, handling **1.2k concurrent users** with sub-200ms latency; deployed on **AWS EC2** with **Redis** pub-sub.",
+    "Designed a **Node.js + Postgres** REST API for a food-delivery clone; wrote **48 integration tests** and reduced p95 response time by **35%** using query indexing.",
+    "Shipped an **ML-powered resume ranker** in Python (**scikit-learn**); achieved **91% precision** on a 3k-resume test set and open-sourced it (**320+ GitHub stars**)."
+  ]
+}

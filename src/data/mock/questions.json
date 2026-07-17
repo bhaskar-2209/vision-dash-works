@@ -1,0 +1,17 @@
+{
+  "technical": [
+    { "id": "t1", "q": "Explain the difference between BFS and DFS. When would you pick one over the other?", "a": "BFS explores level-by-level with a queue and finds the shortest path in unweighted graphs. DFS uses a stack/recursion, great for cycle detection, topological sort, and memory-efficient traversal of deep trees. Pick BFS for shortest-path, DFS for exhaustive search." },
+    { "id": "t2", "q": "How does an LRU cache work? Design it in O(1).", "a": "Use a HashMap + doubly linked list. HashMap gives O(1) lookup to node, the DLL lets you move a node to head and evict from tail in O(1)." },
+    { "id": "t3", "q": "What is the difference between SQL and NoSQL? Give a real-world example.", "a": "SQL is relational, ACID, schema-first — good for banking. NoSQL (document/key-value) is schema-flexible, horizontally scalable — good for feeds, session stores, analytics." },
+    { "id": "t4", "q": "Explain event loop in JavaScript.", "a": "JS is single-threaded. The event loop dequeues tasks from the microtask queue (Promises) then macrotask queue (setTimeout, I/O) and runs them on the call stack when it's empty." }
+  ],
+  "hr": [
+    { "id": "h1", "q": "Tell me about yourself.", "a": "Use the Present-Past-Future framework: current role/education, past achievements, why you fit this role's future." },
+    { "id": "h2", "q": "Why do you want to work with us?", "a": "Reference a specific product, team, or engineering blog post. Tie it to your own project or learning path." },
+    { "id": "h3", "q": "Where do you see yourself in 5 years?", "a": "Focus on skill growth and ownership — 'a senior IC solving impactful problems' beats 'a manager'." }
+  ],
+  "company": [
+    { "id": "c1", "q": "Amazon: Tell me about a time you disagreed with your team and how you handled it.", "a": "Use STAR. Emphasise 'Have Backbone; Disagree and Commit' — you voiced concerns with data, then committed once the decision was made." },
+    { "id": "c2", "q": "Google: Design a URL shortener at scale.", "a": "Discuss hashing vs base62, DB choice, cache layer, custom aliases, analytics pipeline, and rate limits." }
+  ]
+}
