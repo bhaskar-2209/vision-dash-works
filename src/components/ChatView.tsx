@@ -78,7 +78,11 @@ export function ChatView({ restoredTitle }: { restoredTitle?: string }) {
     <div className="flex flex-col h-screen">
       {/* Header */}
       <header className="flex items-center gap-3 border-b border-border bg-elev-1/50 backdrop-blur px-4 md:px-6 py-3 pl-14 md:pl-6">
-        <KryxLogo size={32} />
+        <img
+         src="/logo.png"
+          alt="Kryx AI"
+          className="h-16 w-16 object-contain"
+        />
         <div className="min-w-0">
           <div className="flex items-center gap-2">
             <span className="font-black italic tracking-tight">Kryx</span>

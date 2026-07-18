@@ -47,7 +47,7 @@ function HomePage() {
               Kryx AI is online · trained on 200+ colleges
             </div>
             <h1 className="mt-4 font-display text-4xl md:text-6xl leading-[1.05] tracking-tight">
-              Hey <span className="italic">Arjun</span>, let's get you <span className="kryx-text-gradient italic">placed.</span>
+              Hey <span className="italic">Skill Seekers</span>, let's get you <span className="kryx-text-gradient italic">placed.</span>
             </h1>
             <p className="mt-3 text-sm md:text-base text-muted-foreground max-w-xl">
               Placement season is heating up. You've got <b className="text-foreground">3 target companies</b> hiring this month and a <b className="text-foreground">78/100</b> prep score.
