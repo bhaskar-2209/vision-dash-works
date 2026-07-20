@@ -7,7 +7,6 @@ import {
 } from "lucide-react";
 import {
   Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis,
-  LineChart, Line,
 } from "recharts";
 import stats from "@/data/mock/stats.json";
 import trends from "@/data/mock/trends.json";
