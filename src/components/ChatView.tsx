@@ -4,6 +4,7 @@ import initialMessages from "@/data/mock/messages.json";
 import stats from "@/data/mock/stats.json";
 import { Markdown } from "./Markdown";
 import { KryxLogo } from "./KryxLogo";
+import { useProfile } from "@/lib/profile";
 
 type Msg = { id: string; role: "user" | "assistant"; content: string; streaming?: boolean };
 
