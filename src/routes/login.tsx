@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { KryxLogo } from "@/components/KryxLogo";
 import { Mail, Lock, User, GraduationCap, Building, CalendarDays, ArrowRight } from "lucide-react";
+import { saveProfile, readProfile } from "@/lib/profile";
 
 export const Route = createFileRoute("/login")({
   head: () => ({ meta: [{ title: "Sign in · Kryx AI" }] }),
@@ -12,6 +13,10 @@ function LoginPage() {
   const [mode, setMode] = useState<"login" | "signup">("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [fullName, setFullName] = useState("");
+  const [college, setCollege] = useState("");
+  const [branch, setBranch] = useState("");
+  const [gradYear, setGradYear] = useState("");
   const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
 
@@ -19,7 +24,27 @@ function LoginPage() {
     e.preventDefault();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setError("Enter a valid email address.");
     if (password.length < 8) return setError("Password must be at least 8 characters.");
+    if (mode === "signup" && !fullName.trim()) return setError("Please enter your full name.");
     setError(null);
+
+    if (mode === "signup") {
+      saveProfile({
+        fullName: fullName.trim(),
+        email: email.trim(),
+        college: college.trim() || undefined,
+        branch: branch.trim() || undefined,
+        gradYear: gradYear.trim() || undefined,
+      });
+    } else {
+      // Login: preserve existing profile if the email matches, else derive a minimal one from email.
+      const existing = readProfile();
+      if (existing && existing.email.toLowerCase() === email.trim().toLowerCase()) {
+        saveProfile(existing);
+      } else {
+        const derivedName = email.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+        saveProfile({ fullName: derivedName, email: email.trim() });
+      }
+    }
     navigate({ to: "/" });
   }
 
@@ -81,16 +106,16 @@ function LoginPage() {
           <form onSubmit={submit} className="space-y-3">
             {mode === "signup" && (
               <>
-                <Field icon={User} placeholder="Full name" />
+                <Field icon={User} placeholder="Full name" value={fullName} onChange={setFullName} />
                 <div className="grid grid-cols-2 gap-3">
-                  <Field icon={Building} placeholder="College" />
-                  <Field icon={GraduationCap} placeholder="Branch" />
+                  <Field icon={Building} placeholder="College" value={college} onChange={setCollege} />
+                  <Field icon={GraduationCap} placeholder="Branch" value={branch} onChange={setBranch} />
                 </div>
-                <Field icon={CalendarDays} placeholder="Year of graduation" />
+                <Field icon={CalendarDays} placeholder="Year of graduation" value={gradYear} onChange={setGradYear} />
               </>
             )}
-            <Field icon={Mail} type="email" placeholder="you@college.edu" value={email} onChange={(v) => setEmail(v)} />
-            <Field icon={Lock} type="password" placeholder="Password (min 8 chars)" value={password} onChange={(v) => setPassword(v)} />
+            <Field icon={Mail} type="email" placeholder="you@college.edu" value={email} onChange={setEmail} />
+            <Field icon={Lock} type="password" placeholder="Password (min 8 chars)" value={password} onChange={setPassword} />
 
             {error && <div className="text-xs text-primary">{error}</div>}
 

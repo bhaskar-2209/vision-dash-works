@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Moon, Sun, LogOut, Check } from "lucide-react";
+import { clearProfile, saveProfile, useProfile } from "@/lib/profile";
 
 export const Route = createFileRoute("/settings")({
   head: () => ({ meta: [{ title: "Settings · Kryx AI" }] }),
@@ -11,17 +12,43 @@ const targetCompanies = ["Amazon", "Google", "Microsoft", "Flipkart", "Swiggy", 
 const roles = ["Frontend", "Backend", "Full-Stack", "ML", "Data", "Product"];
 
 function SettingsPage() {
-  const [name, setName] = useState("Arjun Ramesh");
-  const [college, setCollege] = useState("IIT Roorkee");
-  const [companies, setCompanies] = useState<string[]>(["Amazon", "Microsoft"]);
+  const { profile, initials, isGuest } = useProfile();
+  const [name, setName] = useState(profile.fullName);
+  const [email, setEmail] = useState(profile.email);
+  const [college, setCollege] = useState(profile.college ?? "");
+  const [branch, setBranch] = useState(profile.branch ?? "");
+  const [gradYear, setGradYear] = useState(profile.gradYear ?? "");
+  const [companies, setCompanies] = useState<string[]>([]);
   const [role, setRole] = useState("Full-Stack");
   const [ctc, setCtc] = useState<[number, number]>([20, 45]);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const navigate = useNavigate();
 
+  // Sync local form when profile updates (e.g., after login on another tab)
+  useEffect(() => {
+    setName(profile.fullName);
+    setEmail(profile.email);
+    setCollege(profile.college ?? "");
+    setBranch(profile.branch ?? "");
+    setGradYear(profile.gradYear ?? "");
+  }, [profile.fullName, profile.email, profile.college, profile.branch, profile.gradYear]);
+
   function toggleCompany(c: string) {
     setCompanies((arr) => arr.includes(c) ? arr.filter((x) => x !== c) : [...arr, c]);
   }
+
+  function persist(next: Partial<{ fullName: string; email: string; college: string; branch: string; gradYear: string }>) {
+    if (isGuest) return;
+    saveProfile({
+      fullName: next.fullName ?? name,
+      email: next.email ?? email,
+      college: next.college ?? college,
+      branch: next.branch ?? branch,
+      gradYear: next.gradYear ?? gradYear,
+    });
+  }
+
+  const metaLine = [email, branch, gradYear && `'${String(gradYear).slice(-2)}`].filter(Boolean).join(" · ");
 
   return (
     <div className="p-4 md:p-8 lg:p-10 max-w-3xl mx-auto pt-16 md:pt-8 space-y-6">
@@ -34,16 +61,24 @@ function SettingsPage() {
       <section className="rounded-2xl border border-border bg-elev-1/60 p-5">
         <h2 className="font-display text-xl mb-4">Profile</h2>
         <div className="flex items-center gap-4">
-          <div className="grid h-16 w-16 place-items-center rounded-full kryx-gradient text-white text-xl font-semibold">AR</div>
+          <div className="grid h-16 w-16 place-items-center rounded-full kryx-gradient text-white text-xl font-semibold">{initials}</div>
           <div className="text-sm">
-            <div className="font-medium">{name}</div>
-            <div className="text-muted-foreground text-xs">arjun.r@iitr.ac.in · CSE · '26</div>
+            <div className="font-medium">{name || "Guest User"}</div>
+            {metaLine && <div className="text-muted-foreground text-xs">{metaLine}</div>}
           </div>
         </div>
         <div className="grid sm:grid-cols-2 gap-3 mt-5">
-          <Field label="Full name" value={name} onChange={setName} />
-          <Field label="College" value={college} onChange={setCollege} />
+          <Field label="Full name" value={name} onChange={(v) => { setName(v); persist({ fullName: v }); }} />
+          <Field label="Email" value={email} onChange={(v) => { setEmail(v); persist({ email: v }); }} />
+          <Field label="College" value={college} onChange={(v) => { setCollege(v); persist({ college: v }); }} />
+          <Field label="Branch" value={branch} onChange={(v) => { setBranch(v); persist({ branch: v }); }} />
+          <Field label="Graduation year" value={gradYear} onChange={(v) => { setGradYear(v); persist({ gradYear: v }); }} />
         </div>
+        {isGuest && (
+          <p className="text-xs text-muted-foreground mt-3">
+            You're browsing as a guest. <button className="text-primary underline" onClick={() => navigate({ to: "/login" })}>Sign in</button> to save your profile.
+          </p>
+        )}
       </section>
 
       {/* Preferences */}
@@ -113,7 +148,7 @@ function SettingsPage() {
 
       <section className="rounded-2xl border border-border bg-elev-1/60 p-5">
         <button
-          onClick={() => navigate({ to: "/login" })}
+          onClick={() => { clearProfile(); navigate({ to: "/login" }); }}
           className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-primary/40 bg-primary/10 text-primary hover:bg-primary/15 transition text-sm"
         ><LogOut className="h-4 w-4" /> Log out</button>
       </section>

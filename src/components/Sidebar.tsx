@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { KryxLogo } from "./KryxLogo";
+import { useProfile } from "@/lib/profile";
 
 type NavItem = { to: string; label: string; icon: typeof Home; exact?: boolean };
 const nav: NavItem[] = [
@@ -46,17 +47,21 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
 }
 
 function ProfileBadge() {
+  const { profile, initials } = useProfile();
+  const meta = [profile.college, profile.branch, profile.gradYear && `'${String(profile.gradYear).slice(-2)}`]
+    .filter(Boolean)
+    .join(" · ");
   return (
     <Link
       to="/settings"
       className="mx-3 mb-3 flex items-center gap-3 rounded-xl border border-border bg-elev-1/70 p-3 hover:bg-elev-2 transition"
     >
       <div className="grid h-9 w-9 place-items-center rounded-full kryx-gradient text-white font-semibold text-sm">
-        AR
+        {initials}
       </div>
       <div className="min-w-0 flex-1">
-        <div className="text-sm font-medium truncate">Arjun R.</div>
-        <div className="text-xs text-muted-foreground truncate">IIT Roorkee · CSE '26</div>
+        <div className="text-sm font-medium truncate">{profile.fullName}</div>
+        {meta && <div className="text-xs text-muted-foreground truncate">{meta}</div>}
       </div>
       <Settings className="h-4 w-4 text-muted-foreground" />
     </Link>
