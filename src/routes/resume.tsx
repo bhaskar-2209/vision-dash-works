@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Sparkles, X, Lightbulb, ChevronDown, ChevronUp } from "lucide-react";
 import tipsData from "@/data/mock/resumeTips.json";
+import { useProfile } from "@/lib/profile";
 
 export const Route = createFileRoute("/resume")({
   head: () => ({ meta: [{ title: "Resume Builder · Kryx AI" }] }),
@@ -16,22 +17,29 @@ type ResumeData = {
   projects: string; skills: string; achievements: string;
 };
 
-const initial: ResumeData = {
-  fullName: "Arjun Ramesh", email: "arjun.r@iitr.ac.in", phone: "+91 98765 43210",
-  summary: "CSE senior at IIT Roorkee. Full-stack engineer with 3 shipped side projects and 2 hackathon wins.",
-  college: "IIT Roorkee", branch: "Computer Science", year: "2026", cgpa: "8.7",
-  projects: "Real-time chat platform — React + WebSockets, 1.2k concurrent users.",
-  skills: "TypeScript, React, Node.js, PostgreSQL, Python, AWS",
-  achievements: "Winner · Smart India Hackathon 2024\n2nd place · Flipkart GRiD 6.0",
-};
-
 function ResumePage() {
+  const { profile } = useProfile();
+  const initial = useMemo<ResumeData>(() => ({
+    fullName: profile.fullName || "",
+    email: profile.email || "",
+    phone: "",
+    summary: "",
+    college: profile.college || "",
+    branch: profile.branch || "",
+    year: profile.gradYear || "",
+    cgpa: "",
+    projects: "",
+    skills: "",
+    achievements: "",
+  }), [profile.fullName, profile.email, profile.college, profile.branch, profile.gradYear]);
+
   const [tab, setTab] = useState<Section>("personal");
   const [data, setData] = useState<ResumeData>(initial);
   const [suggestOpen, setSuggestOpen] = useState(false);
   const [tipsOpen, setTipsOpen] = useState(true);
 
   const set = <K extends keyof ResumeData>(k: K, v: ResumeData[K]) => setData((d) => ({ ...d, [k]: v }));
+
 
   const tabs: { id: Section; label: string }[] = [
     { id: "personal", label: "Personal" }, { id: "education", label: "Education" },
