@@ -168,13 +168,14 @@ function AssistantAvatar() {
 }
 
 function Bubble({ msg }: { msg: Msg }) {
+  const { initials } = useProfile();
   if (msg.role === "user") {
     return (
       <div className="flex gap-3 items-start justify-end animate-fade-up">
         <div className="rounded-2xl rounded-tr-sm bg-primary/15 border border-primary/30 px-4 py-2.5 max-w-[85%]">
           <p className="text-sm">{msg.content}</p>
         </div>
-        <div className="shrink-0 grid h-8 w-8 place-items-center rounded-full kryx-gradient text-white text-xs font-semibold">AR</div>
+        <div className="shrink-0 grid h-8 w-8 place-items-center rounded-full kryx-gradient text-white text-xs font-semibold">{initials}</div>
       </div>
     );
   }
